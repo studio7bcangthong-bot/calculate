@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำนวนราคา</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")=="dark"?"dark":"light"}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gd:#c47f00;--bg:#f5f5f5;--card:#fff;--tx:#1d1d1d;--mu:#6b6b6b;--bd:#e8e8e8;--pr:#e1251b;--pt:#fdeceb;--cr:#ffe9e7;--cx:#b3140c;--sub:#fdf4f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gd:#ffc94d;--bg:#140a0a;--card:#1f1212;--tx:#f5eeee;--mu:#b9a5a4;--bd:#3a2424;--pr:#ff4d43;--pt:#3a1816;--cr:#3d1a17;--cx:#ffb3ad;--sub:#2a1615}}
+:root[data-theme="dark"]{--gd:#ffc94d;--bg:#140a0a;--card:#1f1212;--tx:#f5eeee;--mu:#b9a5a4;--bd:#3a2424;--pr:#ff4d43;--pt:#3a1816;--cr:#3d1a17;--cx:#ffb3ad;--sub:#2a1615}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai",-apple-system,"Thonburi",sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+.wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100%}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#e1251b;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+.lg{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;color:#e1251b}
+.hide{display:none}
+.pgtabs{display:flex;gap:8px;background:#e1251b;padding:0 16px 14px}
+.pgt{flex:1;border:0;background:#fff3;color:#fff;font:inherit;font-weight:600;font-size:14px;padding:10px 6px;border-radius:12px}
+.pgt.on{background:#fff;color:#e1251b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #pgB .mo.ok{background:#12301f;color:#7be0a0}}
+:root[data-theme="dark"] #pgB .mo.ok{background:#12301f;color:#7be0a0}
+#pgA .pad{padding:0 16px}
+#pgA h1{font-size:26px;line-height:1.3;margin:22px 0 4px}
+#pgA .mu{color:var(--mu);font-size:13px}
+#pgA .box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:16px 0}
+#pgA .st{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
+#pgA .n{width:24px;height:24px;border-radius:50%;background:var(--pt);color:var(--pr);display:grid;place-items:center;font-size:13px;font-weight:700}
+#pgA .n.b{width:28px;height:28px;background:var(--pr);color:var(--card)}
+#pgA .inw{display:flex;align-items:center;border:2px solid var(--pr);border-radius:14px;padding:6px 14px;background:var(--card)}
+#pgA .inw input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--tx);font:inherit;font-size:28px;font-weight:700;padding:6px 0}
+#pgA .inw span{color:var(--mu);flex-shrink:0;margin-left:6px}
+#pgA .inw.s{border-width:1.5px;padding:2px 10px}
+#pgA .inw.s input{font-size:18px;padding:8px 0;width:100%}
+#pgA h2{font-size:20px;margin:22px 0 4px;display:flex;align-items:center;gap:10px}
+#pgA .g{background:var(--card);border:1.5px solid var(--bd);border-radius:18px;margin:12px 0;overflow:hidden}
+#pgA .g.on{border:2px solid var(--pr)}
+#pgA .gh{padding:16px 16px 12px;cursor:pointer}
+#pgA .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#pgA .gn{font-weight:700;font-size:17px;background:var(--pt);border-radius:12px;padding:6px 12px}
+#pgA .rc{background:#e1251b;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:middle;box-shadow:0 2px 6px rgba(225,37,27,.35)}
+#pgA .ck{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--mu)}
+#pgA .g.on .ck{color:var(--pr)}
+#pgA .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center}
+#pgA .g.on .dot{background:var(--pr);border-color:var(--pr);color:var(--card)}
+#pgA .big{font-size:34px;font-weight:700;color:var(--pr)}
+#pgA .big small{font-size:13px;font-weight:400;color:var(--mu)}
+#pgA .dp{background:var(--pt);color:var(--pr);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+#pgA .sts{display:flex;gap:10px;border-top:1px solid var(--bd);margin-top:12px;padding-top:12px}
+#pgA .sts>div{flex:1;display:flex;gap:10px;align-items:center;color:var(--pr)}
+#pgA .sts b{display:block;color:var(--tx);font-size:15px}
+#pgA .sts .gd,#pgA .sts .gd b{color:var(--gd)}
+#pgA .sts .gd b{font-size:19px;font-weight:700}
+#pgA .sts .gd small{color:var(--gd);font-weight:600}
+#pgA .sts>div.gd{background:rgba(255,193,7,.16);border:1.5px solid var(--gd);border-radius:12px;padding:9px 10px;box-shadow:0 0 0 3px rgba(255,193,7,.12)}
+#pgA .sts small{color:var(--mu);font-size:12px}
+#pgA .sb{padding:12px 16px;border-top:1px solid var(--bd)}
+#pgA .sr{background:var(--sub);border:2px solid transparent;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+#pgA .sr.sel{background:var(--cr);border-color:var(--pr);box-shadow:0 0 0 3px rgba(225,37,27,.15)}
+#pgA .sr .t{font-weight:700;font-size:14px}
+#pgA .bd{font-size:11px;background:var(--pt);color:var(--pr);border-radius:999px;padding:3px 10px}
+#pgA .sr.sel .bd{background:#fff2;color:var(--cx)}
+#pgA .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px}
+#pgA .row b{text-align:right}
+#pgA .neg{color:var(--pr)}
+#pgA .bn{background:var(--cr);color:var(--cx);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+#pgA .ft{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--sub);font-size:13px;cursor:pointer}
+#pgA .ft b{color:var(--pr)}
+#pgA .sm{background:var(--card);padding:20px 16px 28px;margin-top:20px}
+#pgA .chip{display:inline-flex;gap:6px;align-items:center;background:var(--cr);color:var(--cx);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;margin:8px 0 14px}
+#pgA .c{border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+#pgA .c .row{font-size:14px}
+#pgA .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--bd);margin-top:8px;padding-top:12px;font-weight:600}
+#pgA .tot span:last-child{font-size:28px;font-weight:700}
+#pgA .tot small{font-size:12px;font-weight:400;color:var(--mu)}
+#pgA .mo{background:var(--cr);color:var(--cx);border-radius:16px;padding:16px;margin-bottom:14px}
+#pgA .mo .big{color:var(--cx);font-size:32px;text-align:right}
+#pgA .mo .big small{display:block;color:var(--cx)}
+#pgA .in{display:flex;gap:8px;color:var(--mu);font-size:12px;margin:12px 0}
+#pgA .btn{width:100%;border:0;border-radius:14px;background:var(--pr);color:var(--card);font:inherit;font-size:16px;font-weight:600;padding:15px;display:flex;gap:8px;justify-content:center;align-items:center}
+#pgA .btn.g2{background:var(--sub);color:var(--tx);border:1px solid var(--bd)}
+#pgA .btn.rd{background:#d92d20;color:#fff}
+#pgA .btn.s{width:auto;padding:9px 14px;font-size:13px}
+#pgA .ctr{text-align:center;color:var(--mu);font-size:12px;margin-top:12px}
+#pgA .lnk{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;text-decoration:underline;padding:8px}
+#pgA .hide{display:none}
+#pgA label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+#pgA .f{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 10px}
+#pgA .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+#pgA .gr>div{min-width:0}
+#pgB .pad{padding:0 16px 24px}
+#pgB h1{font-size:24px;margin:20px 0 4px}
+#pgB .mu{color:var(--mu);font-size:13px}
+#pgB .box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:14px 0}
+#pgB .st{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
+#pgB .n{width:24px;height:24px;border-radius:50%;background:var(--pt);color:var(--pr);display:grid;place-items:center;font-size:13px;font-weight:700}
+#pgB label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}
+#pgB .f{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px;outline:0}
+#pgB .f:focus{border-color:var(--pr)}
+#pgB .it{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+#pgB .r{display:flex;gap:8px;align-items:center}
+#pgB .x{border:0;background:var(--pt);color:var(--pr);width:38px;height:38px;border-radius:12px;font-size:16px;flex-shrink:0}
+#pgB .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 10px}
+#pgB .qt{display:flex;align-items:center;gap:6px}
+#pgB .qt button{width:36px;height:42px;border:1.5px solid var(--bd);background:var(--card);color:var(--pr);border-radius:12px;font-size:18px;font-weight:700;flex-shrink:0}
+#pgB .qt input{text-align:center;padding:10px 4px}
+#pgB .lt{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--mu)}
+#pgB .lt b{color:var(--tx);font-size:16px}
+#pgB .x.s{width:auto;padding:0 10px;font-size:13px;font-weight:700}
+#pgB .add.cp{border-style:solid;margin-bottom:8px}
+#pgB .add{width:100%;border:2px dashed var(--pr);background:transparent;color:var(--pr);border-radius:14px;padding:12px;font:inherit;font-weight:600;font-size:15px}
+#pgB .inw{display:flex;align-items:center;border:2px solid var(--pr);border-radius:14px;padding:4px 14px;background:var(--card)}
+#pgB .inw input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--tx);font:inherit;font-size:26px;font-weight:700;padding:6px 0;width:100%}
+#pgB .inw span{color:var(--mu);flex-shrink:0;margin-left:6px}
+#pgB .chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+#pgB .chip{flex:1;min-width:52px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:9px 4px;font:inherit;font-size:14px}
+#pgB .chip.on{background:var(--pr);border-color:var(--pr);color:#fff;font-weight:600}
+#pgB .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
+#pgB .mo{background:var(--cr);color:var(--cx);border-radius:16px;padding:16px;margin-top:12px;text-align:center}
+#pgB .mo.ok{background:#dff5e6;color:#0b6b2e}
+#pgB .mo b{font-size:15px}
+#pgB .big{font-size:40px;font-weight:700;line-height:1.2;margin:4px 0}
+#pgB .big small{font-size:14px;font-weight:400}
+#pgB .tabs{display:flex;gap:8px;margin:14px 0 0}
+#pgB .tab{flex:1;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:11px 4px;font:inherit;font-weight:700;font-size:15px}
+#pgB .tab.on{background:var(--pr);border-color:var(--pr);color:#fff}
+#pgB .cm{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:8px;background:var(--sub)}
+#pgB .cm .a{font-weight:700}
+#pgB .cm .p{font-size:22px;font-weight:700;color:var(--pr)}
+#pgB .ctr{text-align:center;color:var(--mu);font-size:12px;margin-top:12px}
+.tg{border:0;background:#fff3;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+:root{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.lg{color:var(--hd,#e1251b)}
+:root[data-theme="light"][data-pg="B"]{--bg:#fff7ec;--card:#fff;--bd:#f3dfc4;--pr:#e8590c;--pt:#ffeedb;--cr:#ffe08a;--cx:#7a3a00;--sub:#fff5e6;--mu:#7d6a55;--hd:#f06a12}
+:root[data-theme="dark"][data-pg="B"]{--bg:#1c130a;--card:#2a1d10;--bd:#43301c;--pr:#ff8a3d;--pt:#3d2713;--cr:#4a3512;--cx:#ffd38a;--sub:#33220f;--mu:#c9ae8a;--hd:#c2500c}
+:root[data-pg="B"] header,:root[data-pg="B"] .pgtabs{background:var(--hd)}
+:root[data-pg="B"] .pgt.on{color:var(--hd)}
+#pgB .st .clr{margin-left:auto;border:1.5px solid var(--bd);background:transparent;color:var(--mu);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+#pgB .st .clr.arm{background:#d92d20;border-color:#d92d20;color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><div class="lg" id="lg"></div>คำนวนราคา</div><button class="tg" id="tg" aria-label="โหมดมืด">🌙</button></header>
+<div class="pgtabs" id="pgt"><button class="pgt on" data-pg="A">📱 แพ็กเกจ</button><button class="pgt" data-pg="B">🧮 คำนวนราคาสินค้า</button></div>
+<div id="pgA">
+
+<div id="user">
+<div class="pad">
+  <h1>แพ็กเกจไหน...พอดีกับคุณ</h1>
+  <div class="mu">เทียบแพ็กเกจตามข้อมูลที่ให้มา</div>
+  <div class="box">
+    <div class="st"><span class="n">1</span>ราคาสินค้า</div>
+    <div class="inw"><input id="pi" inputmode="numeric" placeholder="เช่น 12,900" autocomplete="off"><span>บาท</span></div>
+    <div class="mu" style="margin-top:10px">เช่น สมาร์ตโฟน · ใช้คำนวณส่วนลดจากแพ็กเกจ</div>
+    <div class="gr" style="margin-top:6px">
+      <div><label>ส่วนลด Trade in</label><div class="inw s"><input id="ti" inputmode="numeric" placeholder="0" autocomplete="off"><span>บาท</span></div></div>
+      <div><label>Cover+</label><div class="inw s"><input id="cv" inputmode="numeric" placeholder="0" autocomplete="off"><span>บาท</span></div></div>
+    </div>
+  </div>
+  <h2><span class="n b">2</span>เลือกแพ็กเกจของคุณ</h2>
+  <div id="gs"></div>
+  <div class="ctr">เลือกกลุ่มบริการ แล้วเลือกแพ็กเกจที่ต้องการ<br>เน็ตครบโควตาใช้ต่อตามความเร็วแต่ละแพ็กเกจ</div>
+</div>
+<div class="sm" id="sm"></div>
+</div>
+
+<div id="staff" class="pad hide">
+  <h1 style="font-size:22px">โหมดพนักงาน</h1>
+  <div class="mu">แก้ไขแล้วบันทึกอัตโนมัติ (เฉพาะเครื่องนี้)</div>
+  <div id="sf"></div>
+  <button class="btn g2" id="rs" style="margin:8px 0">รีเซ็ตเป็นข้อมูลเริ่มต้น</button>
+  <button class="btn" id="ex" style="margin-bottom:20px">ออกจากโหมดพนักงาน</button>
+</div>
+
+<div class="pad" style="text-align:center;padding-bottom:20px">
+  <div class="box hide" id="pin" style="text-align:left"><label style="margin-top:0">รหัสพนักงาน</label>
+    <div style="display:flex;gap:8px"><input class="f" id="pv" type="password" inputmode="numeric"><button class="btn s" id="pok">เข้า</button></div>
+    <div class="mu" id="pe" style="margin-top:6px"></div></div>
+  <button class="lnk" id="sl">สำหรับพนักงาน</button>
+</div>
+</div>
+<div id="pgB" class="hide">
+<div class="pad">
+  <h1>คำนวณราคาสินค้า</h1>
+  <div class="mu">เพิ่มสินค้าในเซต A และ B แล้วดูว่าผ่อนต่างกันเดือนละกี่บาท</div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="box">
+    <div class="st"><span class="n">1</span>รายการสินค้า<button class="clr" id="clr">ล้างสินค้า</button></div>
+    <div id="items"></div>
+    <button class="add" id="add">+ เพิ่มสินค้า</button>
+  </div>
+
+  <div class="box">
+    <div class="st"><span class="n">2</span>จำนวนเดือนที่ผ่อน</div>
+    <div class="inw"><input id="mo" inputmode="numeric" placeholder="เช่น 12" autocomplete="off"><span>เดือน</span></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="box">
+    <div class="st"><span class="n">3</span>สรุปเซตที่กำลังแก้ไข</div>
+    <div class="row"><span class="mu">ราคารวมสินค้าทั้งหมด</span><b><span id="tt">0</span> บาท</b></div>
+    <div class="row"><span class="mu">หารด้วยจำนวนเดือน</span><b><span id="mm">0</span> เดือน</b></div>
+    <div class="mo"><b>ผ่อนเดือนละ</b><div class="big"><span id="per">–</span> <small>บาท/เดือน</small></div></div>
+  </div>
+  <div class="box">
+    <div class="st"><span class="n">4</span>เปรียบเทียบ 2 เซต</div>
+    <div id="cmp"></div>
+  </div>
+  <div class="ctr">คำนวณจากราคารวมหารจำนวนเดือน ยังไม่รวมดอกเบี้ยและค่าธรรมเนียม</div>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var KEY="podi_v1",PIN="1234";
+var $=function(i){return document.getElementById(i)};
+function uid(){return "s"+Math.random().toString(36).slice(2,8)}
+function M(p,d,g,s,c,x){return {id:uid(),price:p,disc:d,data:g,speed:s,call:c,extra:x}}
+function def(){return [
+{name:"เปิดเบอร์ใหม่",note:"สำหรับเปิดเบอร์ใหม่",subs:[M(599,2200,"50 GB","ต่อเนื่อง 4 Mbps","200 นาที",""),M(699,2951,"60 GB","ต่อเนื่อง 6 Mbps","300 นาที","")]},
+{name:"ย้ายค่ายเบอร์เดิม",note:"สำหรับย้ายค่ายเบอร์เดิม",subs:[M(799,3500,"50 GB","ต่อเนื่อง 2 Mbps","240 นาที",""),M(999,5500,"70 GB","ต่อเนื่อง 2 Mbps","320 นาที",""),M(1399,7000,"5G ไม่จำกัด","","500 นาที","แถมเบอร์ 1 เบอร์")]},
+{name:"เบอร์เดิมปรับเปลี่ยนแพ็กเกจ",note:"สำหรับเบอร์เดิมปรับเปลี่ยนแพ็กเกจ",subs:[M(899,2325,"60 GB","ต่อเนื่อง 2 Mbps","280 นาที",""),M(1199,3895,"100 GB","ต่อเนื่อง 2 Mbps","350 นาที",""),M(1399,7000,"5G ไม่จำกัด","","500 นาที","แถมเบอร์ 1 เบอร์")]}
+]}
+var D=null,P=12900,TI=0,CV=0,sel=0,subI=[0,0,0],open=[true,false,false],staff=false;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(D)||D.length!==3)D=def();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function fm(n){return Number(Math.round(n)||0).toLocaleString("th-TH")}
+function ic(d,w){return '<svg viewBox="0 0 24 24" width="'+(w||20)+'" height="'+(w||20)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+var I={wifi:"M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01",ph:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",ck:"M5 12.5l4.5 4.5L19 7.5",rc:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",tg:"M3 12V4h8l10 10-8 8zM7.5 8h.01",inf:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01",dl:"M12 4v11m0 0l-4-4m4 4l4-4M5 20h14",ch:"M6 9l6 6 6-6",up:"M6 15l6-6 6 6"};
+$("lg").innerHTML=ic("M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01",18);
+function cur(gi){var g=D[gi];return g.subs[Math.min(subI[gi],g.subs.length-1)]}
+function sname(s){return "แพ็กเกจ "+fm(s.price)+" บาท/เดือน"}
+function isRec(g,gi){return g.rec===undefined?gi==0:!!g.rec}
+function net(s){return s?s.data+(s.speed?" "+s.speed:""):""}
+
+function renderG(){
+  $("gs").innerHTML=D.map(function(g,gi){
+    var s=cur(gi),on=gi==sel,ds=g.subs.map(function(x){return x.disc}),lo=Math.min.apply(0,ds),hi=Math.max.apply(0,ds),h="";
+    if(!s)return "";
+    h+='<div class="g'+(on?' on':'')+'"><div class="gh" data-a="sel" data-g="'+gi+'"><div class="r"><span class="gn">'+esc(g.name)+(isRec(g,gi)?' <span class="rc">แนะนำ</span>':'')+'</span><span class="ck">'+(on?'เลือกแล้ว':'เลือก')+'<span class="dot">'+(on?ic(I.ck,14):'')+'</span></span></div>'+
+    '<div class="mu" style="margin-top:2px">'+g.subs.length+' แพ็กเกจ · ลดสินค้า '+(lo==hi?fm(lo):fm(lo)+"–"+fm(hi))+' บาท</div>'+
+    '<div class="r" style="margin-top:10px"><span class="big">'+fm(s.price)+' <small>บาท/เดือน ยังไม่รวม VAT</small></span><span class="dp">ส่วนลด '+fm(s.disc)+'</span></div>'+
+    '<div class="sts"><div class="gd">'+ic(I.wifi,22)+'<span><b>'+esc(s.data)+'</b><small>'+esc(s.speed||"เน็ต")+'</small></span></div><div class="gd">'+ic(I.ph,22)+'<span><b>'+esc(s.call)+'</b><small>โทร</small></span></div></div></div>';
+    if(open[gi]){
+      h+='<div class="sb">'+g.subs.map(function(x,xi){var ss=on&&xi==subI[gi];
+        return '<div class="sr'+(ss?' sel':'')+'" data-a="sub" data-g="'+gi+'" data-i="'+xi+'"><div class="r"><div><div class="t">'+sname(x)+'</div><div class="mu" style="font-size:12px">แพ็กเกจ'+esc(g.note)+'</div></div><span class="bd">ใช้งาน</span></div><div style="margin-top:6px">'+
+        '<div class="row"><span class="mu">ค่ารายเดือน</span><b>'+fm(x.price)+' บาท <small style="font-weight:400;color:var(--mu)">(ยังไม่รวม VAT)</small></b></div><div class="row"><span class="mu">ส่วนลดสินค้า</span><b class="neg">−'+fm(x.disc)+' บาท</b></div><div class="row"><span class="mu">เน็ต</span><b>'+esc(net(x))+'</b></div><div class="row"><span class="mu">โทร</span><b>'+esc(x.call)+'</b></div>'+
+        (x.extra?'<div class="row"><span class="mu">สิทธิพิเศษ</span><b>'+esc(x.extra)+'</b></div>':'')+'</div></div>'}).join("")+
+        '<div class="bn">'+ic(I.tg,16)+'ส่วนลดสินค้า '+fm(cur(gi).disc)+' บาท</div></div>';
+    }
+    h+='<div class="ft" data-a="tog" data-g="'+gi+'"><span>'+g.subs.length+' แพ็กเกจย่อย</span><b>'+(open[gi]?'ซ่อนรายละเอียด ':'ดูรายละเอียด ')+ic(open[gi]?I.up:I.ch,14)+'</b></div></div>';
+    return h}).join("");
+}
+function renderSum(){
+  var g=D[sel],s=cur(sel),d=Math.min(P,s.disc),n=Math.max(0,P-s.disc),tr=Math.min(n,TI),f=n-tr+CV,ex=TI>0||CV>0;
+  $("sm").innerHTML='<h2 style="margin-top:0"><span style="color:var(--pr)">'+ic(I.rc,24)+'</span>สรุปค่าใช้จ่ายของคุณ</h2><div class="mu">คำนวณจากแพ็กเกจหลักและย่อยที่เลือก</div>'+
+  '<span class="chip">'+ic(I.ck,14)+esc(g.name)+' '+sname(s)+'</span>'+
+  '<div class="c"><div style="font-weight:600;margin-bottom:6px">จ่ายครั้งเดียว · ค่าสินค้า</div><div class="row"><span class="mu">ราคาสินค้า</span><span>'+fm(P)+' บาท</span></div><div class="row"><b class="neg">ส่วนลดจากแพ็กเกจ</b><b class="neg">−'+fm(d)+' บาท</b></div>'+
+  (ex?'<div class="row"><span class="mu">ค่าสินค้าหลังส่วนลด</span><span>'+fm(n)+' บาท</span></div>'+(TI>0?'<div class="row"><b class="neg">ส่วนลด Trade in</b><b class="neg">−'+fm(tr)+' บาท</b></div>':'')+(CV>0?'<div class="row"><span class="mu">Cover+</span><span>+'+fm(CV)+' บาท</span></div>':''):'')+
+  '<div class="tot"><span style="font-size:14px">'+(ex?'ยอดชำระค่าสินค้า':'ค่าสินค้าหลังส่วนลด')+'</span><span>'+fm(f)+' <small>บาท</small></span></div></div>'+
+  '<div class="mo"><div class="r"><b>จ่ายรายเดือน · ค่าแพ็กเกจ</b><span class="big">'+fm(s.price)+'<small>บาท/เดือน</small></span></div><div style="font-size:13px">'+fm(s.price)+' บาท/เดือน (ยังไม่รวม VAT)</div><div style="display:flex;gap:8px;margin-top:10px"><div style="flex:1;background:rgba(255,193,7,.2);border-radius:12px;padding:8px 10px"><div style="font-size:12px">เน็ต</div><b>'+esc(net(s))+'</b></div><div style="flex:1;background:rgba(255,193,7,.2);border-radius:12px;padding:8px 10px"><div style="font-size:12px">โทร</div><b>'+esc(s.call)+'</b></div></div><div style="font-size:13px;font-weight:600;margin-top:10px">โปรโมชั่น: ส่วนลดสินค้า '+fm(s.disc)+' บาท'+(s.extra?' · '+esc(s.extra):'')+'</div></div>'+
+  '<div class="in">'+ic(I.inf,16)+'<span>ค่าสินค้าหลังส่วนลดแยกจากค่าบริการรายเดือน<br>ตรวจสอบเงื่อนไขเพิ่มเติมก่อนสมัคร</span></div>'+
+  '<div class="ctr">รายละเอียดแพ็กเกจตามข้อมูลที่ให้มา</div>';
+}
+function summaryText(){var g=D[sel],s=cur(sel);return "สรุปค่าใช้จ่าย\n"+g.name+" · "+sname(s)+"\nราคาสินค้า "+fm(P)+" บาท\nส่วนลดจากแพ็กเกจ −"+fm(Math.min(P,s.disc))+" บาท\nค่าสินค้าหลังส่วนลด "+fm(Math.max(0,P-s.disc))+" บาท\nค่าแพ็กเกจ "+fm(s.price)+" บาท/เดือน (ยังไม่รวม VAT)\nเน็ต "+net(s)+" · โทร "+s.call+(s.extra?"\n"+s.extra:"")}
+function copy(t){try{navigator.clipboard.writeText(t)}catch(e){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e2){}a.remove()}}
+
+function renderStaff(){
+  $("sf").innerHTML=D.map(function(g,gi){
+    return '<div class="box"><label style="margin-top:0">ชื่อกลุ่ม</label><input class="f" data-g="'+gi+'" data-gf="name" value="'+esc(g.name)+'"><label>คำอธิบาย (แพ็กเกจ...)</label><input class="f" data-g="'+gi+'" data-gf="note" value="'+esc(g.note)+'"><label>ป้ายแนะนำ</label><select class="f" data-g="'+gi+'" data-gf="rec"><option value="1"'+(isRec(g,gi)?' selected':'')+'>แสดง</option><option value="0"'+(isRec(g,gi)?'':' selected')+'>ไม่แสดง</option></select>'+
+    g.subs.map(function(s,i){return '<div style="border-top:1px solid var(--bd);margin-top:14px;padding-top:6px"><b>'+sname(s)+'</b><div class="gr">'+
+      fl(gi,i,s,"price","ค่ารายเดือน (฿)","numeric")+fl(gi,i,s,"disc","ส่วนลดสินค้า (฿)","numeric")+fl(gi,i,s,"data","เน็ต (เช่น 50 GB)")+fl(gi,i,s,"speed","ความเร็วต่อเนื่อง")+fl(gi,i,s,"call","โทร (เช่น 200 นาที)")+fl(gi,i,s,"extra","สิทธิพิเศษ")+
+      '</div><button class="btn rd s" data-a="del" data-g="'+gi+'" data-i="'+i+'" style="margin-top:10px">ลบแพ็กเกจนี้</button></div>'}).join("")+
+    '<button class="btn g2" data-a="add" data-g="'+gi+'" style="margin-top:14px">+ เพิ่มแพ็กเกจย่อย</button></div>'}).join("");
+}
+function fl(gi,i,s,f,l,m){return '<div><label>'+l+'</label><input class="f" data-g="'+gi+'" data-i="'+i+'" data-f="'+f+'"'+(m?' inputmode="'+m+'"':'')+' value="'+esc(s[f])+'"></div>'}
+function view(){$("user").classList.toggle("hide",staff);$("staff").classList.toggle("hide",!staff);$("sl").classList.toggle("hide",staff);
+  if(staff)renderStaff();else{renderG();renderSum()}}
+
+$("pi").value=fm(P);
+function bind(id,set){$(id).addEventListener("input",function(e){var v=e.target.value.replace(/\D/g,"").slice(0,9);set(+v||0);e.target.value=v?fm(+v):"";renderSum()})}
+bind("pi",function(n){P=n});bind("ti",function(n){TI=n});bind("cv",function(n){CV=n});
+document.addEventListener("click",function(e){if(!e.target.closest("#pgA"))return;
+  if(e.target.closest("#cp")){copy(summaryText());$("cpt").textContent="คัดลอกสรุปแล้ว ✓";setTimeout(function(){var t=$("cpt");if(t)t.textContent="บันทึกสรุปค่าใช้จ่าย"},1800);return}
+  var b=e.target.closest("[data-a]");if(!b)return;
+  var a=b.dataset.a,g=+b.dataset.g,i=+b.dataset.i;
+  if(a=="sel"){sel=g;renderG();renderSum()}
+  else if(a=="tog"){open[g]=!open[g];renderG()}
+  else if(a=="sub"){sel=g;subI[g]=i;renderG();renderSum()}
+  else if(a=="add"){D[g].subs.push(M(0,0,"","","",""));save();renderStaff()}
+  else if(a=="del"){if(b.dataset.arm!="1"){b.dataset.arm="1";b.textContent="แตะอีกครั้งเพื่อยืนยันลบ";return}
+    if(D[g].subs.length<2){b.textContent="ต้องเหลืออย่างน้อย 1 แพ็กเกจ";return}
+    D[g].subs.splice(i,1);subI[g]=0;save();renderStaff()}
+});
+$("sf").addEventListener("change",function(e){var t=e.target.dataset,v=e.target.value;if(t.gf=="rec"){D[+t.g].rec=v=="1"}else if(t.gf){D[+t.g][t.gf]=v||"-"}else if(t.f){D[+t.g].subs[+t.i][t.f]=(t.f=="price"||t.f=="disc")?Math.max(0,parseFloat(v.replace(/,/g,""))||0):v}save();renderStaff()});
+$("sl").addEventListener("click",function(){$("pin").classList.toggle("hide");$("pv").value="";$("pe").textContent=""});
+$("pok").addEventListener("click",function(){if($("pv").value===PIN){staff=true;$("pin").classList.add("hide");view();window.scrollTo(0,0)}else $("pe").textContent="รหัสไม่ถูกต้อง"});
+$("ex").addEventListener("click",function(){staff=false;subI=[0,0,0];view();window.scrollTo(0,0)});
+$("rs").addEventListener("click",function(){var b=$("rs");if(b.dataset.arm!="1"){b.dataset.arm="1";b.textContent="แตะอีกครั้งเพื่อยืนยันรีเซ็ต";return}b.dataset.arm="";b.textContent="รีเซ็ตเป็นข้อมูลเริ่มต้น";D=def();save();renderStaff()});
+view();
+})();
+(function(){
+var K="true_calc_v1",$=function(i){return document.getElementById(i)};
+function uid(){return "i"+Math.random().toString(36).slice(2,8)}
+function mk(n){return {name:n,items:[{id:uid(),name:"",qty:1,price:0}],months:12}}
+var S={cur:0,sets:[mk("เซต A"),mk("เซต B")]};
+try{var x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.sets)&&x.sets.length==2)S=x;else if(x&&Array.isArray(x.items)&&x.items.length){S.sets[0].items=x.items;S.sets[0].months=x.months||12}}catch(e){}
+function blank(st){return st.items.length==1&&!st.items[0].name&&!st.items[0].price}
+function cloneTo(st,its){if(blank(st))st.items=[];its.forEach(function(i){st.items.push({id:uid(),name:i.name,qty:i.qty,price:i.price})});if(!st.items.length)st.items.push({id:uid(),name:"",qty:1,price:0})}
+function setM(v){S.sets.forEach(function(t){t.months=v})}
+function cs(){return S.sets[S.cur]}
+function tot(st){return st.items.reduce(function(a,i){return a+line(i)},0)}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function fm(n,d){return Number(n||0).toLocaleString("th-TH",{maximumFractionDigits:d||0})}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function line(i){return (i.qty||0)*(i.price||0)}
+function find(id){return cs().items.filter(function(i){return i.id==id})[0]}
+
+function renderItems(){
+  var o=S.sets[1-S.cur].name.slice(-1);
+  $("items").innerHTML=cs().items.map(function(i){
+    return '<div class="it" data-id="'+i.id+'"><div class="r"><input class="f" data-f="name" placeholder="ชื่อสินค้า" value="'+esc(i.name)+'"><button class="x s" data-a="send" title="คัดลอกไปอีกเซต">→'+o+'</button><button class="x" data-a="del" aria-label="ลบ">✕</button></div>'+
+    '<div class="g2"><div><label>จำนวน</label><div class="qt"><button data-a="m">−</button><input class="f" data-f="qty" inputmode="numeric" value="'+(i.qty||"")+'"><button data-a="p">+</button></div></div>'+
+    '<div><label>ราคาต่อชิ้น (บาท)</label><input class="f" data-f="price" inputmode="numeric" placeholder="0" value="'+(i.price?fm(i.price):"")+'"></div></div>'+
+    '<div class="lt"><span>ราคารวม</span><b><span id="lt-'+i.id+'">'+fm(line(i))+'</span> บาท</b></div></div>'}).join("");
+}
+function upd(){
+  cs().items.forEach(function(i){var e=$("lt-"+i.id);if(e)e.textContent=fm(line(i))});
+  var t=cs().items.reduce(function(a,i){return a+line(i)},0),m=cs().months||0;
+  $("tt").textContent=fm(t);$("mm").textContent=m;$("per").textContent=m>0?fm(t/m,2):"–";
+  $("chips").innerHTML=[3,6,10,12,18,24,36].map(function(c){return '<button class="chip'+(c==m?' on':'')+'" data-m="'+c+'">'+c+'</button>'}).join("");
+  $("tabs").innerHTML=S.sets.map(function(t,i){return '<button class="tab'+(i==S.cur?' on':'')+'" data-t="'+i+'">'+t.name+'</button>'}).join("");
+  cmp();save();
+}
+function cmp(){
+  var A=S.sets[0],B=S.sets[1],ta=tot(A),tb=tot(B),pa=A.months>0?ta/A.months:null,pb=B.months>0?tb/B.months:null;
+  function box(st,t,p){return '<div class="cm"><div class="r" style="justify-content:space-between"><span class="a">'+st.name+'</span><span class="p">'+(p==null?"–":fm(p,2))+' <small style="font-size:12px;font-weight:400;color:var(--mu)">บาท/เดือน</small></span></div><div class="mu">ราคารวม '+fm(t)+' บาท · ผ่อน '+(st.months||0)+' เดือน</div></div>'}
+  var r;
+  if(pa==null||pb==null)r='<div class="mu" style="text-align:center">ใส่จำนวนเดือนให้ครบทั้งสองเซตเพื่อเปรียบเทียบ</div>';
+  else{var d=Math.abs(pa-pb),eq=Math.round(d*100)==0;
+    r='<div class="mo ok"><b>'+(eq?"ผ่อนเดือนละเท่ากัน":"ส่วนต่าง")+'</b>'+(eq?'':'<div class="big">'+fm(d,2)+' <small>บาท/เดือน</small></div>')+'</div>'}
+  $("cmp").innerHTML=box(A,ta,pa)+box(B,tb,pb)+r;
+}
+$("items").addEventListener("input",function(e){
+  var f=e.target.dataset.f;if(!f)return;var it=find(e.target.closest(".it").dataset.id);
+  if(f=="name")it.name=e.target.value;
+  else{var v=e.target.value.replace(/\D/g,"").slice(0,9);it[f]=+v||0;if(f=="price")e.target.value=v?fm(+v):""; else e.target.value=v}
+  upd()});
+$("items").addEventListener("change",function(e){
+  if(e.target.dataset.f=="qty"){var it=find(e.target.closest(".it").dataset.id);if(!it.qty){it.qty=1;e.target.value=1;upd()}}});
+$("items").addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;var box=b.closest(".it"),it=find(box.dataset.id),a=b.dataset.a;
+  if(a=="send"){cloneTo(S.sets[1-S.cur],[it]);upd();var t=b.textContent;b.textContent="✓";setTimeout(function(){b.textContent=t},900);return}
+  if(a=="del"){if(cs().items.length>1)cs().items=cs().items.filter(function(i){return i!=it});else{it.name="";it.qty=1;it.price=0}renderItems();upd()}
+  else{it.qty=Math.max(1,(it.qty||0)+(a=="p"?1:-1));box.querySelector('[data-f="qty"]').value=it.qty;upd()}});
+function clrReset(){var b=$("clr");b.dataset.arm="";b.classList.remove("arm");b.textContent="ล้างสินค้า"}
+$("clr").addEventListener("click",function(){var b=$("clr");if(b.dataset.arm!="1"){b.dataset.arm="1";b.classList.add("arm");b.textContent="แตะอีกครั้งเพื่อล้าง";setTimeout(clrReset,3000);return}cs().items=[{id:uid(),name:"",qty:1,price:0}];clrReset();renderItems();upd()});
+$("add").addEventListener("click",function(){cs().items.push({id:uid(),name:"",qty:1,price:0});renderItems();upd();var n=document.querySelectorAll('[data-f="name"]');n[n.length-1].focus()});
+$("mo").addEventListener("input",function(e){var v=e.target.value.replace(/\D/g,"").slice(0,3);setM(+v||0);e.target.value=v;upd()});
+$("chips").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(b){setM(+b.dataset.m);$("mo").value=cs().months;upd()}});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b){S.cur=+b.dataset.t;$("mo").value=cs().months||"";renderItems();upd()}});
+setM(S.sets[0].months||0);$("mo").value=cs().months||"";renderItems();upd();
+})();
+(function(){var $=function(i){return document.getElementById(i)};
+function go(p){document.documentElement.dataset.pg=p;$("pgA").classList.toggle("hide",p!="A");$("pgB").classList.toggle("hide",p!="B");
+ var t=document.querySelectorAll(".pgt");for(var i=0;i<t.length;i++)t[i].classList.toggle("on",t[i].dataset.pg==p);
+ try{history.replaceState(null,"",p=="B"?"#calc":location.pathname)}catch(e){}window.scrollTo(0,0)}
+document.getElementById("pgt").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(b)go(b.dataset.pg)});
+go(location.hash=="#calc"?"B":"A")})();
+(function(){
+var d=document.documentElement,busy=false,btn=document.getElementById("tg");
+function reduced(){return matchMedia("(prefers-reduced-motion: reduce)").matches}
+function icon(){var dk=d.dataset.theme=="dark";btn.textContent=dk?"☀️":"🌙";btn.setAttribute("aria-label",dk?"โหมดสว่าง":"โหมดมืด")}
+function setTheme(p,from){
+ var apply=function(){d.dataset.theme=p;try{localStorage.setItem("theme",p)}catch(e){}icon()};
+ if(!document.startViewTransition||reduced())return apply();
+ var r=from.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ busy=true;var t=document.startViewTransition(apply);
+ t.ready.then(function(){d.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:450,easing:"ease-out",pseudoElement:"::view-transition-new(root)"})});
+ t.finished.then(function(){busy=false},function(){busy=false});
+}
+btn.addEventListener("click",function(){if(busy)return;setTheme(d.dataset.theme=="dark"?"light":"dark",btn)});
+icon();
+})();
+</script>
+</body>
+</html>
