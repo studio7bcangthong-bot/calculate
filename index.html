@@ -142,6 +142,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 :root[data-pg="B"] .pgt.on{color:var(--hd)}
 #pgB .st .clr{margin-left:auto;border:1.5px solid var(--bd);background:transparent;color:var(--mu);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
 #pgB .st .clr.arm{background:#d92d20;border-color:#d92d20;color:#fff;font-weight:600}
+#pgB .st.hd{background:var(--pr);color:#fff;border-radius:12px;padding:10px 12px}
+#pgB .st.hd .n{background:#fff;color:var(--pr)}
 </style>
 </head>
 <body>
@@ -198,22 +200,27 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
   </div>
 
   <div class="box">
-    <div class="st"><span class="n">2</span>จำนวนเดือนที่ผ่อน</div>
+    <div class="st"><span class="n">2</span>จำนวนเดือนและดอกเบี้ย</div>
     <div class="inw"><input id="mo" inputmode="numeric" placeholder="เช่น 12" autocomplete="off"><span>เดือน</span></div>
     <div class="chips" id="chips"></div>
+    <label style="margin-top:16px">ดอกเบี้ย (% ต่อเดือน)</label>
+    <div class="inw"><input id="rt" inputmode="decimal" placeholder="เช่น 0.79 หรือเว้นว่างถ้าไม่มี" autocomplete="off"><span>% / เดือน</span></div>
+    <div class="chips" id="rchips"></div>
   </div>
 
   <div class="box">
-    <div class="st"><span class="n">3</span>สรุปเซตที่กำลังแก้ไข</div>
+    <div class="st hd"><span class="n">3</span>สรุปเซตที่กำลังแก้ไข</div>
     <div class="row"><span class="mu">ราคารวมสินค้าทั้งหมด</span><b><span id="tt">0</span> บาท</b></div>
-    <div class="row"><span class="mu">หารด้วยจำนวนเดือน</span><b><span id="mm">0</span> เดือน</b></div>
-    <div class="mo"><b>ผ่อนเดือนละ</b><div class="big"><span id="per">–</span> <small>บาท/เดือน</small></div></div>
+    <div class="row"><span class="mu">ดอกเบี้ย (<span id="rr">0</span>% × <span id="mm">0</span> เดือน)</span><b><span id="iv">0</span> บาท</b></div>
+    <div class="row"><span class="mu">ดอกเบี้ยต่อเดือน</span><b><span id="ivm">0</span> บาท/เดือน</b></div>
+    <div class="row"><span class="mu">ยอดรวมหลังดอกเบี้ย</span><b><span id="gt">0</span> บาท</b></div>
+    <div class="mo"><b>ผ่อนเดือนละ</b><div class="big"><span id="per">–</span> <small>บาท/เดือน</small></div><div id="bd" style="font-size:13px"></div></div>
   </div>
   <div class="box">
     <div class="st"><span class="n">4</span>เปรียบเทียบ 2 เซต</div>
     <div id="cmp"></div>
   </div>
-  <div class="ctr">คำนวณจากราคารวมหารจำนวนเดือน ยังไม่รวมดอกเบี้ยและค่าธรรมเนียม</div>
+  <div class="ctr">คำนวณจากราคารวมหารจำนวนเดือน ดอกเบี้ยคิดแบบคงที่ต่อเดือนจากราคารวม ยังไม่รวมค่าธรรมเนียมอื่น</div>
 </div>
 </div>
 </div>
@@ -269,6 +276,7 @@ function renderSum(){
   '<div class="tot"><span style="font-size:14px">'+(ex?'ยอดชำระค่าสินค้า':'ค่าสินค้าหลังส่วนลด')+'</span><span>'+fm(f)+' <small>บาท</small></span></div></div>'+
   '<div class="mo"><div class="r"><b>จ่ายรายเดือน · ค่าแพ็กเกจ</b><span class="big">'+fm(s.price)+'<small>บาท/เดือน</small></span></div><div style="font-size:13px">'+fm(s.price)+' บาท/เดือน (ยังไม่รวม VAT)</div><div style="display:flex;gap:8px;margin-top:10px"><div style="flex:1;background:rgba(255,193,7,.2);border-radius:12px;padding:8px 10px"><div style="font-size:12px">เน็ต</div><b>'+esc(net(s))+'</b></div><div style="flex:1;background:rgba(255,193,7,.2);border-radius:12px;padding:8px 10px"><div style="font-size:12px">โทร</div><b>'+esc(s.call)+'</b></div></div><div style="font-size:13px;font-weight:600;margin-top:10px">โปรโมชั่น: ส่วนลดสินค้า '+fm(s.disc)+' บาท'+(s.extra?' · '+esc(s.extra):'')+'</div></div>'+
   '<div class="in">'+ic(I.inf,16)+'<span>ค่าสินค้าหลังส่วนลดแยกจากค่าบริการรายเดือน<br>ตรวจสอบเงื่อนไขเพิ่มเติมก่อนสมัคร</span></div>'+
+  '<div style="font-weight:600;margin:6px 0 8px">ส่งยอดค่าสินค้าไปคำนวนผ่อน</div><div style="display:flex;gap:10px"><button class="btn" data-a="send" data-s="0">→ เซต A</button><button class="btn" data-a="send" data-s="1">→ เซต B</button></div><div class="ctr" style="margin-top:6px">ส่งยอดหลังหักส่วนลด Trade in และ Cover+ แล้ว</div>'+
   '<div class="ctr">รายละเอียดแพ็กเกจตามข้อมูลที่ให้มา</div>';
 }
 function summaryText(){var g=D[sel],s=cur(sel);return "สรุปค่าใช้จ่าย\n"+g.name+" · "+sname(s)+"\nราคาสินค้า "+fm(P)+" บาท\nส่วนลดจากแพ็กเกจ −"+fm(Math.min(P,s.disc))+" บาท\nค่าสินค้าหลังส่วนลด "+fm(Math.max(0,P-s.disc))+" บาท\nค่าแพ็กเกจ "+fm(s.price)+" บาท/เดือน (ยังไม่รวม VAT)\nเน็ต "+net(s)+" · โทร "+s.call+(s.extra?"\n"+s.extra:"")}
@@ -296,6 +304,10 @@ document.addEventListener("click",function(e){if(!e.target.closest("#pgA"))retur
   if(a=="sel"){sel=g;renderG();renderSum()}
   else if(a=="tog"){open[g]=!open[g];renderG()}
   else if(a=="sub"){sel=g;subI[g]=i;renderG();renderSum()}
+  else if(a=="send"){var s0=cur(sel),n0=Math.max(0,P-s0.disc),f0=n0-Math.min(n0,TI)+CV;
+    if(!P){var t0=b.textContent;b.textContent="กรอกราคาสินค้าก่อน";setTimeout(function(){b.textContent=t0},1500);return}
+    document.dispatchEvent(new CustomEvent("sendItem",{detail:{set:+b.dataset.s,name:"สินค้า · แพ็กเกจ "+fm(s0.price),price:f0}}));
+    document.querySelector('.pgt[data-pg="B"]').click()}
   else if(a=="add"){D[g].subs.push(M(0,0,"","","",""));save();renderStaff()}
   else if(a=="del"){if(b.dataset.arm!="1"){b.dataset.arm="1";b.textContent="แตะอีกครั้งเพื่อยืนยันลบ";return}
     if(D[g].subs.length<2){b.textContent="ต้องเหลืออย่างน้อย 1 แพ็กเกจ";return}
@@ -319,6 +331,7 @@ function cloneTo(st,its){if(blank(st))st.items=[];its.forEach(function(i){st.ite
 function setM(v){S.sets.forEach(function(t){t.months=v})}
 function cs(){return S.sets[S.cur]}
 function tot(st){return st.items.reduce(function(a,i){return a+line(i)},0)}
+function pm(st){var t=tot(st),m=st.months||0;if(m<=0)return null;return (t+t*(S.rate||0)/100*m)/m}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function fm(n,d){return Number(n||0).toLocaleString("th-TH",{maximumFractionDigits:d||0})}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
@@ -336,14 +349,16 @@ function renderItems(){
 function upd(){
   cs().items.forEach(function(i){var e=$("lt-"+i.id);if(e)e.textContent=fm(line(i))});
   var t=cs().items.reduce(function(a,i){return a+line(i)},0),m=cs().months||0;
-  $("tt").textContent=fm(t);$("mm").textContent=m;$("per").textContent=m>0?fm(t/m,2):"–";
+  var rt=S.rate||0,iv=t*rt/100*m,g=t+iv;
+  $("tt").textContent=fm(t);$("mm").textContent=m;$("rr").textContent=fm(rt,2);$("iv").textContent=fm(iv,2);$("gt").textContent=fm(g,2);$("per").textContent=m>0?fm(g/m,2):"–";$("ivm").textContent=m>0?fm(t*rt/100,2):"0";$("bd").textContent=(m>0&&rt>0)?"ค่าสินค้า "+fm(t/m,2)+" + ดอกเบี้ย "+fm(t*rt/100,2)+" บาท":"";
+  $("rchips").innerHTML=[0.59,0.79,0.99].map(function(c){return '<button class="chip'+(c==rt?' on':'')+'" data-r="'+c+'">'+c+'%</button>'}).join("");
   $("chips").innerHTML=[3,6,10,12,18,24,36].map(function(c){return '<button class="chip'+(c==m?' on':'')+'" data-m="'+c+'">'+c+'</button>'}).join("");
   $("tabs").innerHTML=S.sets.map(function(t,i){return '<button class="tab'+(i==S.cur?' on':'')+'" data-t="'+i+'">'+t.name+'</button>'}).join("");
   cmp();save();
 }
 function cmp(){
-  var A=S.sets[0],B=S.sets[1],ta=tot(A),tb=tot(B),pa=A.months>0?ta/A.months:null,pb=B.months>0?tb/B.months:null;
-  function box(st,t,p){return '<div class="cm"><div class="r" style="justify-content:space-between"><span class="a">'+st.name+'</span><span class="p">'+(p==null?"–":fm(p,2))+' <small style="font-size:12px;font-weight:400;color:var(--mu)">บาท/เดือน</small></span></div><div class="mu">ราคารวม '+fm(t)+' บาท · ผ่อน '+(st.months||0)+' เดือน</div></div>'}
+  var A=S.sets[0],B=S.sets[1],ta=tot(A),tb=tot(B),pa=pm(A),pb=pm(B);
+  function box(st,t,p){return '<div class="cm"><div class="r" style="justify-content:space-between"><span class="a">'+st.name+'</span><span class="p">'+(p==null?"–":fm(p,2))+' <small style="font-size:12px;font-weight:400;color:var(--mu)">บาท/เดือน</small></span></div><div class="mu">ราคารวม '+fm(t)+' บาท'+(S.rate>0?' + ดอกเบี้ย '+fm(t*S.rate/100*(st.months||0),2)+' บาท':'')+' · ผ่อน '+(st.months||0)+' เดือน</div></div>'}
   var r;
   if(pa==null||pb==null)r='<div class="mu" style="text-align:center">ใส่จำนวนเดือนให้ครบทั้งสองเซตเพื่อเปรียบเทียบ</div>';
   else{var d=Math.abs(pa-pb),eq=Math.round(d*100)==0;
@@ -364,11 +379,17 @@ $("items").addEventListener("click",function(e){
   else{it.qty=Math.max(1,(it.qty||0)+(a=="p"?1:-1));box.querySelector('[data-f="qty"]').value=it.qty;upd()}});
 function clrReset(){var b=$("clr");b.dataset.arm="";b.classList.remove("arm");b.textContent="ล้างสินค้า"}
 $("clr").addEventListener("click",function(){var b=$("clr");if(b.dataset.arm!="1"){b.dataset.arm="1";b.classList.add("arm");b.textContent="แตะอีกครั้งเพื่อล้าง";setTimeout(clrReset,3000);return}cs().items=[{id:uid(),name:"",qty:1,price:0}];clrReset();renderItems();upd()});
+$("rt").addEventListener("input",function(e){var v=e.target.value.replace(/[^0-9.]/g,""),p=v.split(".");if(p.length>2)v=p[0]+"."+p.slice(1).join("");p=v.split(".");if(p[1]&&p[1].length>2)v=p[0]+"."+p[1].slice(0,2);if(parseFloat(v)>100)v="100";S.rate=parseFloat(v)||0;e.target.value=v;upd()});
+$("rchips").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b){S.rate=+b.dataset.r;$("rt").value=S.rate;upd()}});
+document.addEventListener("sendItem",function(e){var d=e.detail,st=S.sets[d.set];
+  st.items=st.items.filter(function(i){return !i.src});if(blank(st))st.items=[];
+  st.items.push({id:uid(),name:d.name,qty:1,price:d.price,src:1});
+  S.cur=d.set;$("mo").value=cs().months||"";renderItems();upd()});
 $("add").addEventListener("click",function(){cs().items.push({id:uid(),name:"",qty:1,price:0});renderItems();upd();var n=document.querySelectorAll('[data-f="name"]');n[n.length-1].focus()});
 $("mo").addEventListener("input",function(e){var v=e.target.value.replace(/\D/g,"").slice(0,3);setM(+v||0);e.target.value=v;upd()});
 $("chips").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(b){setM(+b.dataset.m);$("mo").value=cs().months;upd()}});
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b){S.cur=+b.dataset.t;$("mo").value=cs().months||"";renderItems();upd()}});
-setM(S.sets[0].months||0);$("mo").value=cs().months||"";renderItems();upd();
+if(typeof S.rate!="number")S.rate=0;$("rt").value=S.rate?S.rate:"";setM(S.sets[0].months||0);$("mo").value=cs().months||"";renderItems();upd();
 })();
 (function(){var $=function(i){return document.getElementById(i)};
 function go(p){document.documentElement.dataset.pg=p;$("pgA").classList.toggle("hide",p!="A");$("pgB").classList.toggle("hide",p!="B");
